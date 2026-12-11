@@ -20,14 +20,14 @@ import jakarta.persistence.Table;
 @Table(name="tbl_book")
 
 // Implementation of retrivebybookname
-@NamedQueries(value= {
-		 
-		/* Named Query 1  --> select b from book inner join 
-		 *                    book_publisher bp on b.book_id=bp.book_id	inner join	
-		 *                    publisher p on bp.publisher_id=p. publisher_id */
-		@NamedQuery(name="Book.retriveByBookName",
-				    query="select b from Book b join b.publishers p where b.bookName=?1")
-})
+	@NamedQueries(value= {
+			 
+			/* Named Query 1  --> select b from book inner join 
+			 *                    book_publisher bp on b.book_id=bp.book_id	inner join	
+			 *                    publisher p on bp.publisher_id=p. publisher_id */
+			@NamedQuery(name="Book.retriveByBookName",
+					    query="select b from Book b join b.publishers p where b.bookName=?1")
+	})
 public class Book {
 
 	@Id
